@@ -1,6 +1,7 @@
 
 package com.campustech.hub.repository;
 
+import com.campustech.hub.dto.RatingRequest;
 import com.campustech.hub.model.Workshop;
 import com.campustech.hub.model.WorkshopStatus;
 import jakarta.persistence.LockModeType;
@@ -16,6 +17,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface WorkshopRepository extends JpaRepository<Workshop, Long> {
+
+    List<Workshop> existsByUserIdAndWorkshopId(Workshop id, RatingRequest ratings);
 
     List<Workshop> findByStatus(WorkshopStatus status, Sort orden);
 

@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface WorkshopResourceRepository extends JpaRepository<WorkshopRaiting, Long> {
+public interface WorkshopResourceRepository extends JpaRepository<WorkshopRating, Long> {
 
-    List<WorkshopRaiting> findByWorkshopId(Long workshopId);
+    List<WorkshopRating> findByWorkshopId(Long workshopId);
 }
