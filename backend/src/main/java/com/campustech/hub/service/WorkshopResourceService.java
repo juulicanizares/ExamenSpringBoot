@@ -5,7 +5,7 @@ import com.campustech.hub.dto.ResourceResponse;
 import com.campustech.hub.exception.BusinessRuleException;
 import com.campustech.hub.exception.ResourceNotFoundException;
 import com.campustech.hub.model.Workshop;
-import com.campustech.hub.model.WorkshopResource;
+import com.campustech.hub.model.WorkshopRaiting;
 import com.campustech.hub.model.WorkshopStatus;
 import com.campustech.hub.repository.WorkshopRepository;
 import com.campustech.hub.repository.WorkshopResourceRepository;
@@ -34,7 +34,7 @@ public class WorkshopResourceService {
             throw new BusinessRuleException("No se puede agregar material a un taller CANCELADO");
         }
 
-        WorkshopResource resource = new WorkshopResource(request.title(), request.resourceUrl(), workshop);
+        WorkshopRaiting resource = new WorkshopRaiting(request.title(), request.resourceUrl(), workshop);
         return toResponse(resourceRepository.save(resource));
     }
 
@@ -49,7 +49,7 @@ public class WorkshopResourceService {
                 .toList();
     }
 
-    private ResourceResponse toResponse(WorkshopResource resource) {
+    private ResourceResponse toResponse(WorkshopRaiting resource) {
         return new ResourceResponse(resource.getId(), resource.getTitle(), resource.getResourceUrl(),
                 resource.getWorkshop().getId());
     }

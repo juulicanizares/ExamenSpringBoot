@@ -1,11 +1,11 @@
 package com.campustech.hub.repository;
 
-import com.campustech.hub.model.WorkshopResource;
+import com.campustech.hub.model.WorkshopRaiting;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface WorkshopResourceRepository extends JpaRepository<WorkshopResource, Long> {
+public interface WorkshopResourceRepository extends JpaRepository<WorkshopRaiting, Long> {
 
-    List<WorkshopResource> findByWorkshopId(Long workshopId);
+    List<WorkshopRaiting> findByWorkshopId(Long workshopId);
 }
